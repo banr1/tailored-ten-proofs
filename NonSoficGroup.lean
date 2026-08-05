@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 noncomputable section
 
@@ -34427,6 +34434,7 @@ theorem binaryLeavittElementaryGroup_not_sofic :
       SoficGroups.ninePrefixElementaryGroupEquiv.symm.toMonoidHom
       SoficGroups.ninePrefixElementaryGroupEquiv.symm.injective)
 
+@[formalMeta "Existence of a finitely presented non-sofic group" "A construction of a non-sofic group, resolving whether every group admits finite permutation approximations." "Result 3" mainTheorem]
 theorem exists_finitelyPresented_nonsofic_group :
     ∃ (G : Type) (_ : Group G),
       Group.IsFinitelyPresented G ∧ ¬ SoficGroups.Sofic G := by

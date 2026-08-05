@@ -23,6 +23,13 @@ The Math, Inc. fork includes additional formalization work by its Gauss agent.
 -/
 
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 namespace CohnElkies
 
@@ -55588,6 +55595,7 @@ theorem SharpFullCohnElkiesManuscriptConclusions.components :
     SharpFullCohnElkiesManuscriptConclusions.ofRadial.base_two_logarithmic_rate,
     SharpFullCohnElkiesManuscriptConclusions.ofRadial.base_two_vanishing_exponential_error⟩
 
+@[formalMeta "Sharp Cohn-Elkies sphere-packing asymptotics" "Improved asymptotic upper bounds on sphere-packing density, reaching the Cohn-Elkies threshold." "Result 1" mainTheorem]
 theorem sharpFullCohnElkiesManuscriptConclusions :
     SharpFullCohnElkiesManuscriptConclusions :=
   { root_before_infimum :=

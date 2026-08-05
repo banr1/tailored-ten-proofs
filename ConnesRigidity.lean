@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 1000000
@@ -37344,6 +37351,7 @@ theorem exists_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors :
   rintro ⟨e⟩
   exact F.lambda_not_isomorphic 0 ⟨e.symm⟩
 
+@[formalMeta "Counterexample to Connes's rigidity conjecture" "Infinitely many pairwise nonisomorphic property-(T) ICC groups with isomorphic group von Neumann algebras." "Result 4" mainTheorem]
 theorem
     exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors :
     ∃ (Λ : ConnesRigidity.CountableDiscreteGroup.{0})

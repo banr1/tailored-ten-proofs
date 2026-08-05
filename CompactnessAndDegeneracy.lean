@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 namespace CompactnessConjecture
 
@@ -9317,6 +9324,7 @@ theorem checkedManuscriptCounterexample :
     proposedFamily_member_isBipartite hforbidden,
     proposedFamily_isCyclic forbidden hforbidden⟩
 
+@[formalMeta "Quantitative counterexample to the Erdos-Simonovits compactness conjecture" "A counterexample to the compactness conjecture in extremal graph theory, resolving Erdos problem 146." "Result 10" mainTheorem]
 theorem quantitativeCompactnessCounterexample :
     ∃ (family : Finset FiniteGraph) (c C : ℝ),
       family.Nonempty ∧
@@ -18438,6 +18446,7 @@ theorem exists_manuscriptVertexCount_bracket
     exact hnext
 
 open Classical in
+@[formalMeta "Quantitative counterexample for two-degenerate bipartite graphs" "A counterexample to the degeneracy conjecture in extremal graph theory, resolving Erdos problem 180." "Result 10" mainTheorem]
 theorem twoDegenerateExtremalCounterexample :
     ∃ (q : ℕ) (H : SimpleGraph (Fin q)),
       H.Connected ∧

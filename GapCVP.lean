@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 noncomputable section
 
@@ -130395,6 +130402,7 @@ private theorem isNPHardPromise_of_original
       (hno _).mpr (reduction.soundness input hinput)
   }⟩
 
+@[formalMeta "Polynomial-factor NP-hardness of the closest vector problem" "Hardness of approximating the closest vector problem within a polynomial factor." "Result 7" mainTheorem]
 theorem gapCVP400IsNPHard : IsNPHardPromise gapCVP400Promise :=
   isNPHardPromise_of_original yesLanguage_iff_original noLanguage_iff_original
     GapCVP.Factor400BinaryPaperVariableArityUnconditionalPhysicalSourceMachine.paperVariableArityPhysicalIntegerTargetNPHardPromise

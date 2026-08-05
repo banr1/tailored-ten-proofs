@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 namespace QuantumParallelRepetition
 
@@ -70950,6 +70957,7 @@ theorem exact_standardQuantumParallelRepetition_unconditional
   exact_standardQuantumParallelRepetition_of_source_rounding G
     (exactSourceOneGameRounding_unconditional G)
 
+@[formalMeta "Uniform exponential quantum parallel repetition" "Exponential parallel repetition for arbitrary finite, two-player quantum games." "Result 6" mainTheorem]
 theorem distributionUniformExponential :
     ∃ c : ℝ, 0 < c ∧
       ∀ {X Y A B : Type}

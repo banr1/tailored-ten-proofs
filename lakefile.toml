@@ -25,6 +25,10 @@ name = "Comparator"
 git = "https://github.com/leanprover/comparator.git"
 rev = "v4.32.0"
 
+[[require]]
+name = "lean-atlas"
+path = "../lean-atlas"
+
 [[lean_lib]]
 name = "CompactnessAndDegeneracy"
 

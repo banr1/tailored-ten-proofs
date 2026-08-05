@@ -1,0 +1,19 @@
+# Lean Atlas configuration
+#
+# This repository contains ten independent top-level formalizations, so there is
+# no single namespace covering all of them. Lean Atlas visualizes one of them at
+# a time; switch by editing [project] below, or keep per-target copies of this
+# file and pass `--config <file>`.
+#
+# Available targets (name == namespace):
+#   SpherePacking            MetricCodes                NonSoficGroup
+#   ConnesRigidity           Permanent                  QuantumParallelRepetition
+#   GapCVP                   EhrhartVolumeInequality    MulticolorTriangleRamsey
+#   CompactnessAndDegeneracy
+
+[project]
+name = "MulticolorTriangleRamsey"
+namespace = "MulticolorTriangleRamsey"
+
+[atlas]
+root = "../lean-atlas"

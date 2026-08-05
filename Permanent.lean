@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 set_option synthInstance.maxHeartbeats 100000
 
@@ -27548,6 +27555,7 @@ theorem permanent_divisionFree_formula_logarithmic_lower_bound
       (Formula.variableLeaves f : ℝ) :=
   (permanent_divisionFree_formula_lower_bound hn f hf).1
 
+@[formalMeta "Permanent lower bounds for formulas with division" "An n^4 / log n formula lower bound for computing the permanent with arithmetic formulas." "Result 5" mainTheorem]
 theorem permanent_rational_formula_logarithmic_lower_bound
     {n : ℕ} (hn : 32 ≤ n)
     (f : RationalFormula (Fin n × Fin n) ℂ)

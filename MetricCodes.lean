@@ -1,4 +1,11 @@
 import SpherePacking
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 namespace MetricCodes
 
@@ -20794,6 +20801,7 @@ theorem binaryRate_le_combinedVariationalRate
   intro a b g u hfeasible
   exact eventually_projectionGram hfeasible
 
+@[formalMeta "Strict improvement over the MRRW binary-code bound" "Exponentially stronger upper bounds for binary codes at every minimum distance." "Result 2" mainTheorem]
 theorem binaryRate_lt_mrrw
     {d : ℝ} (hd : 0 < d) (hdhalf : d < (1 : ℝ) / 2) :
     MetricCodes.Hamming.binaryRate d < mrrwRate d := by
@@ -114333,6 +114341,7 @@ theorem main_general {s : ℝ} (hs : 0 < s) (hs' : s < 1) :
       sphericalCodeRate s ≤ closedHierarchyVariationalRate s :=
   main_general_of_actualCodeBound fixedLevelHierarchyCodeBound hs hs'
 
+@[formalMeta "Strict hierarchy of improved spherical-code bounds" "A strictly decreasing hierarchy of upper bounds for spherical codes." "Result 2" mainTheorem]
 theorem strict_hierarchy {s : ℝ} (hs : 0 < s) (hs' : s < 1) :
     (∀ r : ℕ,
       levelRate (r + 1) s < levelRate r s ∧

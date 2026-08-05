@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 noncomputable local instance {n : ℕ} : CoeFun (ContDiffBump (0 : Fin n → ℝ)) (fun _ => (Fin n → ℝ) → ℝ) :=
   ⟨ContDiffBump.toFun⟩
@@ -55730,6 +55737,7 @@ theorem momentBodyBergmanWeakProbabilityConvergence_unconditional
       K (momentBodyOptimizer K)
         (momentBodyOptimizer_transport K))
 
+@[formalMeta "Sharp Ehrhart volume inequality" "The sharp maximum volume in every dimension for a convex body whose centroid is its only interior lattice point." "Result 8" mainTheorem]
 theorem ehrhart_volume_inequality_for_sets {n : ℕ} (hn : 0 < n)
     (S : Set (Space n)) (hconvex : Convex ℝ S)
     (hcompact : IsCompact S) (hinterior : (interior S).Nonempty)

@@ -1,4 +1,11 @@
 import Mathlib
+import LeanAtlas
+
+-- LeanAtlas metadata linters ask for @[confidence] / @[proofProgress] / @[defProgress]
+-- on every declaration; only the main theorems are annotated here.
+set_option linter.confidenceCheck false
+set_option linter.proofProgressCheck false
+set_option linter.defProgressCheck false
 
 namespace ErdosProblems.MulticolourTriangleRamsey
 
@@ -3039,6 +3046,7 @@ theorem erdos_183 :
       atTop atTop := by
   exact divergentRamseyRoot
 
+@[formalMeta "Explicit superexponential lower bound for multicolor triangle Ramsey numbers" "A superexponential lower bound for multicolor triangle Ramsey numbers, resolving Erdos problem 183." "Result 9" mainTheorem]
 theorem erdos_problem_183_explicit :
     (∀ k : ℕ, 2 ≤ k →
       (((1 : ℝ) / (6 * Real.exp 38)) *
